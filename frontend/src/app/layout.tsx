@@ -12,15 +12,15 @@ import { getPublicSiteUrl } from "@/lib/website-articles";
 export const metadata: Metadata = {
   metadataBase: new URL(getPublicSiteUrl()),
   title: {
-    default: "PT Atha Yasa Mandiri | Perawatan Forklift Batam",
-    template: "%s | PT Atha Yasa Mandiri",
+    default: "PT ATHA YASA MANDIRI | Perawatan Forklift Batam",
+    template: "%s | PT ATHA YASA MANDIRI",
   },
   description:
-    "Layanan perawatan, perbaikan, penggantian suku cadang, dan rental forklift PT Atha Yasa Mandiri di Batam.",
-  applicationName: "PT Atha Yasa Mandiri",
-  authors: [{ name: "PT Atha Yasa Mandiri" }],
-  creator: "PT Atha Yasa Mandiri",
-  publisher: "PT Atha Yasa Mandiri",
+    "Layanan perawatan, perbaikan, penggantian suku cadang, dan rental forklift PT ATHA YASA MANDIRI di Batam.",
+  applicationName: "PT ATHA YASA MANDIRI",
+  authors: [{ name: "PT ATHA YASA MANDIRI" }],
+  creator: "PT ATHA YASA MANDIRI",
+  publisher: "PT ATHA YASA MANDIRI",
   category: "Automotive repair",
   alternates: {
     canonical: "/",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "id_ID",
-    siteName: "PT Atha Yasa Mandiri",
+    siteName: "PT ATHA YASA MANDIRI",
   },
 };
 

@@ -12,11 +12,13 @@ import {
 
 export const instant = false;
 
+const DEFAULT_COMPANY_NAME = "PT ATHA YASA MANDIRI";
+
 function getCompanyDisplayName(name: string | null | undefined) {
   const value = name?.trim();
 
-  if (!value || value.toUpperCase() === "PT ATHA YASA MANDIRI") {
-    return "PT Atha Yasa Mandiri";
+  if (!value || value.toUpperCase() === DEFAULT_COMPANY_NAME) {
+    return DEFAULT_COMPANY_NAME;
   }
 
   return value;
@@ -32,7 +34,7 @@ export async function generateMetadata(): Promise<Metadata> {
     data.settings?.description ||
     data.settings?.hero_description ||
     data.company_profile?.description ||
-    "Layanan perawatan, perbaikan, penggantian suku cadang, dan rental forklift PT Atha Yasa Mandiri di Batam.";
+    "Layanan perawatan, perbaikan, penggantian suku cadang, dan rental forklift PT ATHA YASA MANDIRI di Batam.";
   const image = getPublicArticleImageUrl(
     data.settings?.hero_image || data.settings?.logo
   );
@@ -66,6 +68,16 @@ export default async function Page() {
   const settings = data.settings;
   const siteUrl = getPublicSiteUrl();
   const logo = getPublicArticleImageUrl(settings?.logo);
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${siteUrl}/#website`,
+    name: getCompanyDisplayName(
+      company?.company_name || settings?.website_name
+    ),
+    url: siteUrl,
+    inLanguage: "id-ID",
+  };
   const businessSchema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -108,6 +120,12 @@ export default async function Page() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
+          __html: JSON.stringify(websiteSchema).replace(/</g, "\\u003c"),
+        }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
           __html: JSON.stringify(businessSchema).replace(/</g, "\\u003c"),
         }}
       />
@@ -129,7 +147,7 @@ function HomepageSeoFallback({
     <main className="min-h-screen bg-white text-slate-900">
       <header className="border-b border-slate-200 px-5 py-5 sm:px-8">
         <div className="mx-auto max-w-7xl">
-          <p className="font-bold">{company?.company_name || "PT Atha Yasa Mandiri"}</p>
+          <p className="font-bold">{company?.company_name || DEFAULT_COMPANY_NAME}</p>
           <p className="mt-1 text-sm text-slate-600">
             Perawatan Forklift &amp; Alat Berat di Batam
           </p>

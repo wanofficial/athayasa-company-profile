@@ -29,7 +29,7 @@ export async function generateMetadata({
   const description =
     article.meta_description ||
     article.summary ||
-    `Baca artikel ${article.title} dari PT Atha Yasa Mandiri.`;
+    `Baca artikel ${article.title} dari PT ATHA YASA MANDIRI.`;
   const image = getPublicArticleImageUrl(article.cover_image);
   const canonical = `/artikel/${encodeURIComponent(article.slug)}`;
 
@@ -42,7 +42,7 @@ export async function generateMetadata({
       title: article.seo_title || article.title,
       description,
       url: canonical,
-      siteName: "PT Atha Yasa Mandiri",
+      siteName: "PT ATHA YASA MANDIRI",
       locale: "id_ID",
       publishedTime: article.published_at || undefined,
       authors: article.author ? [article.author] : undefined,
@@ -76,18 +76,18 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     description:
       article.meta_description ||
       article.summary ||
-      `Baca artikel ${article.title} dari PT Atha Yasa Mandiri.`,
+      `Baca artikel ${article.title} dari PT ATHA YASA MANDIRI.`,
     mainEntityOfPage: canonicalUrl,
     image: image ? [image] : undefined,
     datePublished: article.published_at || undefined,
     dateModified: article.updated_at || article.published_at || undefined,
     author: {
       "@type": "Organization",
-      name: article.author || "PT Atha Yasa Mandiri",
+      name: article.author || "PT ATHA YASA MANDIRI",
     },
     publisher: {
       "@type": "Organization",
-      name: "PT Atha Yasa Mandiri",
+      name: "PT ATHA YASA MANDIRI",
       url: getPublicSiteUrl(),
     },
     articleSection: article.category || undefined,
