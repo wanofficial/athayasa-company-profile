@@ -12,12 +12,21 @@ import {
 
 export const instant = false;
 
+function getCompanyDisplayName(name: string | null | undefined) {
+  const value = name?.trim();
+
+  if (!value || value.toUpperCase() === "PT ATHA YASA MANDIRI") {
+    return "PT Atha Yasa Mandiri";
+  }
+
+  return value;
+}
+
 export async function generateMetadata(): Promise<Metadata> {
   const data = await getPublicWebsiteHome();
-  const name =
-    data.settings?.website_name ||
-    data.company_profile?.company_name ||
-    "PT Atha Yasa Mandiri";
+  const name = getCompanyDisplayName(
+    data.settings?.website_name || data.company_profile?.company_name
+  );
   const title = `Perawatan Forklift Batam | ${name}`;
   const description =
     data.settings?.description ||
@@ -61,7 +70,9 @@ export default async function Page() {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "@id": `${siteUrl}/#business`,
-    name: company?.company_name || settings?.website_name || "PT Atha Yasa Mandiri",
+    name: getCompanyDisplayName(
+      company?.company_name || settings?.website_name
+    ),
     description:
       company?.description ||
       settings?.description ||
