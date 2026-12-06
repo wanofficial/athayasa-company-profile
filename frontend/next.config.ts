@@ -11,6 +11,16 @@ const nextConfig: NextConfig = {
         destination: "/#about",
         permanent: true,
       },
+      {
+        source: "/projects.html",
+        destination: "/#projects",
+        permanent: true,
+      },
+      {
+        source: "/contact.html",
+        destination: "/#contact",
+        permanent: true,
+      },
     ];
   },
   turbopack: {
