@@ -17,6 +17,35 @@ export const metadata: Metadata = {
   },
   description:
     "Layanan perawatan, perbaikan, penggantian suku cadang, dan rental forklift PT Atha Yasa Mandiri di Batam.",
+  applicationName: "PT Atha Yasa Mandiri",
+  authors: [{ name: "PT Atha Yasa Mandiri" }],
+  creator: "PT Atha Yasa Mandiri",
+  publisher: "PT Atha Yasa Mandiri",
+  category: "Automotive repair",
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+    ? {
+        google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION,
+      }
+    : undefined,
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: "PT Atha Yasa Mandiri",
+  },
 };
 
 
